@@ -1,0 +1,73 @@
+* { box-sizing:border-box }
+:root { --ink:#18223c; --soft:#515e78; --accent:#4140cb; --line:#dce1ef; --bg:#fafbff; --paper:#fff; --wash:#e9edff; --mint:#106854 }
+body { margin:0; font:17px/1.65 "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg); overflow-wrap:anywhere }
+a { color:var(--accent); text-underline-offset:4px }
+a:hover { text-decoration-thickness:2px }
+:focus-visible { outline:3px solid var(--accent); outline-offset:5px }
+.wrap { width:min(1120px,90%); margin:auto }
+.skip { position:fixed; top:-100px; left:1em; background:var(--paper); padding:8px; z-index:2 }
+.skip:focus { top:10px }
+header { background:var(--paper); border-bottom:1px solid var(--line) }
+header .wrap,footer .wrap,nav,.brand,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px }
+header .wrap,footer .wrap { justify-content:space-between; padding-block:20px }
+.brand { gap:10px; font-size:23px; letter-spacing:-.8px; font-weight:750; color:var(--ink); text-decoration:none }
+.brand img { border-radius:10px }
+nav a { color:var(--soft); font-size:15px; font-weight:600; text-decoration:none; padding-block:6px }
+nav a:hover,nav a[aria-current] { color:var(--accent); text-decoration:underline; text-underline-offset:7px }
+.hero { display:grid; grid-template-columns:1.04fr 1fr; align-items:center; gap:4%; padding-block:clamp(42px,6vw,84px) }
+.kicker { color:var(--accent); font-size:13px; letter-spacing:.13em; text-transform:uppercase; font-weight:750; margin:0 0 20px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { line-height:1.12; letter-spacing:-.04em; text-wrap:balance }
+h1 { font-size:clamp(42px,5.25vw,72px); font-weight:740 }
+h1 span { color:var(--accent) }
+h2 { font-size:clamp(28px,3vw,40px) }
+h3 { font-size:22px; letter-spacing:-.025em }
+p,li { color:var(--soft) }
+.lead { font-size:clamp(18px,1.5vw,21px); max-width:46ch; margin-top:22px }
+.actions { margin-top:30px; gap:22px; font-size:16px; font-weight:650 }
+.primary { display:inline-flex; align-items:center; gap:18px; background:#4543d7; color:white; padding:13px 21px; border-radius:12px; text-decoration:none }
+.primary:hover { background:#3432b3 }
+.hero img { display:block; width:100%; height:auto }
+.tools { background:var(--paper); border-block:1px solid var(--line); padding-block:56px }
+.features { display:grid; grid-template-columns:repeat(2,1fr); column-gap:7%; margin-top:28px }
+.features section { display:flex; gap:18px; padding-block:26px; border-top:1px solid var(--line) }
+.features svg { flex:none; padding:11px; width:48px; height:48px; border-radius:14px; background:var(--wash); color:var(--accent) }
+.features p { margin-top:10px }
+.note { padding-block:56px; display:flex; flex-wrap:wrap; gap:18px 40px; align-items:center; justify-content:space-between }
+.note p { margin-top:10px; max-width:65ch }
+article { max-width:760px; margin:auto; padding-block:clamp(36px,6vw,78px); min-height:70vh }
+article h1 { font-size:clamp(38px,5vw,56px) }
+article h2 { font-size:25px; letter-spacing:-.025em; margin:36px 0 13px }
+article p+p,article ul { margin-top:14px }
+li+li { margin-top:8px }
+strong { color:var(--ink) }
+.meta { margin:14px 0 24px; font-size:15px }
+.callout { padding:18px 22px; border-left:4px solid var(--accent); background:var(--wash); color:var(--ink); margin:24px 0 }
+details { border-bottom:1px solid var(--line) }
+summary { cursor:pointer; padding:19px 0; font-weight:650; display:flex; gap:18px; align-items:center; justify-content:space-between }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; font-size:24px; line-height:1; color:var(--accent) }
+details[open] summary::after { content:"−" }
+details p { padding-bottom:20px }
+footer { border-top:1px solid var(--line); font-size:14px }
+footer .wrap { padding-block:32px }
+footer nav a { font-size:14px }
+@media(max-width:780px) {
+  .hero,.features { grid-template-columns:1fr }
+  .hero { gap:32px }
+  .hero img { max-width:480px; margin:auto }
+  nav { gap:16px }
+  header .wrap { gap:10px; padding-block:14px }
+  .tools,.note { padding-block:38px }
+}
+@media(max-width:580px) {
+  header nav { width:100%; justify-content:space-between; gap:6px }
+  nav a { font-size:14px }
+  .features section { gap:13px }
+  .features svg { width:39px; height:39px; padding:8px }
+  .actions { gap:16px }
+  .primary { gap:10px; padding:12px 16px }
+}
+@media(prefers-color-scheme:dark) {
+  :root { --ink:#f3f4ff; --soft:#c1c8e0; --accent:#b0b4ff; --line:#353b54; --bg:#111522; --paper:#181e30; --wash:#262e51; --mint:#a6f3d5 }
+}
